@@ -24,7 +24,7 @@ button{width:100%;padding:13px;border:none;border-radius:10px;background:#059669
 .menuItem{background:#fff;border-radius:16px;padding:22px 8px;text-align:center;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
 .menuItem span{font-size:38px;display:block;margin-bottom:8px}
 body.seller .ownerOnly{display:none!important}
-.expiryWalk{background:#fff1f2;border-top:3px solid #dc2626;border-bottom:3px solid #dc2626;overflow:hidden;white-space:nowrap;margin:0 -10px;padding:8px 0}
+.expiryWalk{background:#fff1f2;border-top:3px solid #dc2626;border-bottom:3px solid #dc2626;overflow:hidden;white-space:nowrap;margin:0 -10px 12px -10px;padding:8px 0}
 .expiryWalk div{display:inline-block;color:#dc2626;font-weight:bold;font-size:17px;animation:walk 12s linear infinite}
 @keyframes walk{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 .waBtn{background:#25D366;color:#000;font-size:17px}
@@ -32,28 +32,28 @@ body.seller .ownerOnly{display:none!important}
 <div id="floatPass" class="floatPass">👑 মালিক পাসওয়ার্ড / Owner Password<br><b>hafizul123</b></div>
 
 <div id="p1" class="box"><h2>👑 মালিক প্যানেল / Owner Panel</h2>
-<input id="ap" type="password" placeholder="Owner Password">
-<button onclick="aLogin()">Login as Owner</button>
-<button onclick="goUser()" style="background:#2563eb">I am Buyer</button><p id="am" class="red"></p></div>
+<input id="ap" type="password" placeholder="মালিক পাসওয়ার্ড / Owner Password">
+<button onclick="aLogin()">মালিক হিসেবে ঢুকো / Login as Owner</button>
+<button onclick="goUser()" style="background:#2563eb">আমি ক্রেতা / I am Buyer</button><p id="am" class="red"></p></div>
 
-<div id="p2" class="box hide"><h2>🛡️ License Control</h2>
-<p>Total: <b id="tot">0</b> | Active: <b id="act">0</b> | Blocked: <b id="blk">0</b></p>
-<input id="bShop" placeholder="Shop Name"><input id="bGmail" placeholder="Buyer Gmail"><input id="bPhone" placeholder="Phone">
-<select id="bType"><option value="trial">🎁 ৭ দিন ট্রায়াল / 7 Days Trial</option><option value="6month">৬ মাস - 1200 ৳</option><option value="1year">১ বছর - 2000 ৳</option><option value="lifetime">আজীবন - 5000 ৳</option></select>
-<button onclick="mkLic()">Create License</button><div id="nb"></div>
-<div class="box" style="background:#fff7ed"><h3>Price Update</h3>
+<div id="p2" class="box hide"><h2>🛡️ লাইসেন্স / License Control</h2>
+<p>মোট / Total: <b id="tot">0</b> | চালু / Active: <b id="act">0</b> | ব্লক / Blocked: <b id="blk">0</b></p>
+<input id="bShop" placeholder="দোকানের নাম / Shop Name"><input id="bGmail" placeholder="ক্রেতার Gmail">
+<input id="bPhone" placeholder="ক্রেতার ফোন / Phone">
+<select id="bType"><option value="trial">🎁 ৭ দিন ট্রায়াল / 7 Days Trial</option><option value="6month">৬ মাস / 6 Months - 1200 ৳</option><option value="1year">১ বছর / 1 Year - 2000 ৳</option><option value="lifetime">আজীবন / Lifetime - 5000 ৳</option></select>
+<button onclick="mkLic()">🔑 লাইসেন্স বানাও / Create License</button><div id="nb"></div>
+<div class="box" style="background:#fff7ed"><h3>💰 দাম আপডেট / Price Update</h3>
 <input id="priceName" placeholder="Product Name"><input id="priceVal" type="number" placeholder="New Price">
-<button onclick="updPrice()" style="background:#f59e0b">Update Price</button></div>
-<h3>All Shops</h3><div id="licList"></div>
-<h3>Deleted Links</h3><div id="trashList"></div>
+<button onclick="updPrice()" style="background:#f59e0b">🔄 Update Price</button></div>
+<h3>📋 সব দোকান / All Shops</h3><div id="licList"></div>
+<h3>🗑️ ডিলিট করা লিংক / Deleted Links</h3><div id="trashList"></div>
 <button onclick="show('p1')" style="background:#64748b">Logout</button></div>
 
 <div id="p3" class="box hide"><h2>🛒 মুদি দোকান / Mudi Dokan</h2><p id="cs"></p><p id="licInfo"></p><div id="expiryBox"></div>
-<p class="red" style="text-align:center">প্রথমে নেট লাগবে, পরে নেট ছাড়াও চলবে<br>Internet Required First, Then Offline</p>
 <input id="gm" placeholder="Gmail"><input id="pw" type="password" placeholder="Password">
 <input id="licKey" placeholder="License"><button onclick="reg()">Create Account</button>
 <button onclick="log()" style="background:#2563eb">Login</button>
-<button onclick="forgotPass()" style="background:#f59e0b">Forgot Password</button>
+<button onclick="forgotPass()" style="background:#f59e0b">🔑 Forgot Password</button>
 <button id="ownerBtn" onclick="show('p1')" style="background:#64748b">I am Owner</button><p id="um" class="red"></p></div>
 
 <div id="p4" class="box hide"><h2>🔐 App Password</h2>
@@ -76,17 +76,16 @@ body.seller .ownerOnly{display:none!important}
 <div onclick="menuList.classList.remove('open');toggleSeller()">👤 ১৬. Seller Mode</div>
 <div onclick="logout()">🚪 ১৭. Logout</div></div></div>
 <div class="expiryWalk"><div id="expiryWalkText"></div></div>
-<div id="netMsg" style="text-align:center;font-weight:bold;padding:8px"></div>
 
 <div class="box" style="background:#065f46;color:#fff;text-align:center">
 <h2>🛒 <span id="shopName"></span></h2><p id="su"></p><p id="backupMsg" style="font-size:12px"></p>
-<button onclick="toggleSeller()" style="background:#f59e0b;width:auto;padding:8px 14px">Seller Mode</button>
+<button onclick="toggleSeller()" style="background:#f59e0b;width:auto;padding:8px 14px">👤 Seller Mode</button>
 <button onclick="logout()" style="background:#dc2626;width:auto;padding:8px 14px">Logout</button></div>
 
 <div class="cards">
-<div class="card">আজ বিক্রি<br><b id="tsToday" class="green">0 ৳</b></div>
-<div class="card ownerOnly">আজ লাভ<br><b id="tpToday">0 ৳</b></div>
-<div class="card">মোট বাকি<br><b id="td" class="red">0 ৳</b></div></div>
+<div class="card">আজ বিক্রি<br>Today Sale<br><b id="tsToday" class="green">0 ৳</b></div>
+<div class="card ownerOnly">আজ লাভ<br>Today Profit<br><b id="tpToday" style="color:#2563eb">0 ৳</b></div>
+<div class="card">মোট বাকি<br>Total Due<br><b id="td" class="red">0 ৳</b></div></div>
 <div id="alertBox"></div>
 
 <div id="secMenu"><div class="menuGrid">
@@ -99,74 +98,77 @@ body.seller .ownerOnly{display:none!important}
 </div></div>
 
 <div id="secSales" class="hide">
-<div class="box" style="background:#fffbe6;border:2px solid #f59e0b"><h3>🧾 Bill</h3>
+<div class="box" style="background:#fffbe6;border:2px solid #f59e0b"><h3>🧾 বিল / Bill</h3>
 <div id="billItems"></div><p>Subtotal: <b id="billSubtotal">0 ৳</b></p>
 <input id="discount" type="number" placeholder="ডিসকাউন্ট / Discount" oninput="renderBill()">
 <p><b>Total: <span id="billTotal" class="green big">0 ৳</span></b></p>
-<input id="cust" placeholder="Customer Name + Phone">
-<select id="payMethod"><option value="cash">💵 Cash</option><option value="bkash">📱 Bkash</option><option value="nagad">📱 Nagad</option></select>
+<input id="cust" placeholder="ক্রেতার নাম + ফোন / Customer">
+<select id="payMethod"><option value="cash">💵 নগদ / Cash</option><option value="bkash">📱 বিকাশ / Bkash</option><option value="nagad">📱 নগদ একাউন্ট / Nagad</option></select>
 <button onclick="scanBarcode()" style="background:#7c3aed">📷 Barcode Scan</button>
 <video id="scanVideo" style="width:100%;display:none" playsinline></video>
-<button onclick="confirmSell('cash')">Sale + Voucher</button>
-<button onclick="confirmSell('due')" style="background:#2563eb">Due + Voucher</button>
-<button onclick="holdBill()" style="background:#7c3aed">Hold Bill</button>
+<button onclick="confirmSell('cash')">✅ Sale + Voucher</button>
+<button onclick="confirmSell('due')" style="background:#2563eb">📝 Due + Voucher</button>
+<button onclick="holdBill()" style="background:#7c3aed">⏸️ Hold Bill</button>
 <button onclick="bill=[];discount.value='';renderBill()" style="background:#dc2626">Clear Bill</button>
 <h4>Hold Bills</h4><div id="holdList"></div></div>
-<div class="box"><h3>Products - <span id="prodCount"></span></h3>
-<input id="sr" placeholder="Rice / চাল" onkeyup="showP()"><div id="cats"></div><div id="list"></div>
+<div class="box"><h3>🔍 পণ্য / Products - <span id="prodCount"></span></h3>
+<input id="sr" placeholder="Rice / চাল / Oil / তেল" onkeyup="showP()"><div id="cats"></div><div id="list"></div>
 <button onclick="limit+=30;showP()" style="background:#64748b">Show More</button></div>
-<div class="box"><h3>Vouchers</h3><div id="vlist"></div></div></div>
+<div class="box"><h3>🧾 Vouchers</h3><div id="vlist"></div></div></div>
 
-<div id="secDue" class="hide"><div class="box"><h3>Due List</h3>
-<input id="dueSearch" placeholder="Search" onkeyup="showD()"><div id="dl"></div></div></div>
+<div id="secDue" class="hide"><div class="box"><h3>📋 Due List</h3>
+<input id="dueSearch" placeholder="Search Name" onkeyup="showD()"><div id="dl"></div></div></div>
 
 <div id="secReport" class="hide">
-<div class="box" style="background:#eff6ff"><h3>Report</h3>
+<div class="box" style="background:#eff6ff;border:2px solid #2563eb"><h3>📊 Report</h3>
 <div class="prod"><div>Today Sale</div><b id="rSale" class="green big"></b></div>
 <div class="prod ownerOnly"><div>Today Profit</div><b id="rProfit" class="big"></b></div>
 <div class="prod"><div>Total Due</div><b id="rDue" class="red big"></b></div>
-<h3>Monthly Profit</h3><p id="thisMonthName"></p>
+<h3>📅 Monthly Profit</h3><p id="thisMonthName"></p>
 <div class="prod"><div>Month Sale</div><b id="mSale" class="green big"></b></div>
 <div class="prod ownerOnly"><div>Month Profit</div><b id="mProfit" class="big"></b></div>
 <div class="prod ownerOnly"><div>Expense</div><b id="mExpense" class="red big"></b></div>
-<div class="prod ownerOnly"><div>Net Profit</div><b id="mNet" class="green big"></b></div>
+<div class="prod ownerOnly" style="background:#dcfce7"><div><b>Net Profit</b></div><b id="mNet" class="green big"></b></div>
 <div class="prod ownerOnly"><div>Last Month</div><b id="lastNet" class="big"></b></div>
-<p id="compare" style="text-align:center;font-weight:bold"></p>
+<p id="compare" style="font-weight:bold;text-align:center"></p>
 <div class="ownerOnly"><input id="expName" placeholder="Expense"><input id="expAmt" type="number" placeholder="Amount">
 <button onclick="addExpense()" style="background:#dc2626">Add Expense</button><div id="expList"></div></div></div>
-<div class="box" style="background:#fef3c7"><h3>Cash Closing</h3>
+<div class="box" style="background:#fef3c7;border:2px solid #f59e0b"><h3>💰 Cash Closing</h3>
 <div class="prod"><div>Cash</div><b id="cashSale"></b></div><div class="prod"><div>Bkash</div><b id="bkashSale"></b></div>
 <div class="prod"><div>Nagad</div><b id="nagadSale"></b></div><div class="prod"><div>Due</div><b id="dueSale" class="red"></b></div>
 <input id="drawerCash" type="number" placeholder="Drawer Cash">
-<button onclick="cashClosing()">Check Cash</button><p id="closingMsg" style="text-align:center;font-weight:bold"></p></div>
-<div class="box ownerOnly"><h3>Stock Value</h3>
+<button onclick="cashClosing()">Check Cash</button><p id="closingMsg" style="font-weight:bold;text-align:center"></p></div>
+<div class="box ownerOnly"><h3>📦 Stock Value</h3>
 <div class="prod"><div>Buy Value</div><b id="stockBuyVal"></b></div>
 <div class="prod"><div>Sell Value</div><b id="stockSellVal" class="green"></b></div>
 <div class="prod"><div>Stock Profit</div><b id="stockProfit"></b></div></div>
-<div class="box ownerOnly"><h3>Top Products</h3><div id="topList"></div></div>
-<div class="box"><h3>Customer History</h3><input id="histSearch" placeholder="Customer" onkeyup="showHistory()"><div id="histList"></div></div>
+<div class="box ownerOnly"><h3>🏆 Top Products</h3><div id="topList"></div></div>
+<div class="box"><h3>👤 Customer History</h3><input id="histSearch" placeholder="Customer" onkeyup="showHistory()"><div id="histList"></div></div>
 </div>
 
 <div id="secStock" class="hide">
-<div class="box" style="background:#fff7ed"><h3>Purchase</h3><p>Today: <b id="todayPurchaseTotal"></b></p>
-<input id="purName" placeholder="Product"><input id="purBn" placeholder="বাংলা নাম">
+<div class="box" style="background:#fff7ed;border:2px solid #f59e0b"><h3>🚚 Purchase</h3>
+<p>Today: <b id="todayPurchaseTotal" class="big"></b></p>
+<input id="purName" placeholder="Product Name"><input id="purBn" placeholder="বাংলা নাম">
 <input id="purQty" type="number" placeholder="Quantity"><input id="purCost" type="number" placeholder="Total Cost">
-<input id="purSell" type="number" placeholder="Sell Price"><input id="purSupplier" placeholder="Supplier">
+<input id="purSell" type="number" placeholder="Selling Price"><input id="purSupplier" placeholder="Supplier">
 <label>Expiry</label><input id="purExp" type="date">
 <button onclick="addPurchase()" style="background:#f59e0b">Purchase + Stock</button><div id="purList"></div></div>
-<div class="box" style="background:#fff1f2"><h3>Supplier Due</h3><p>Total: <b id="supplierDueTotal" class="red"></b></p>
+<div class="box" style="background:#fff1f2;border:2px solid #dc2626"><h3>🏭 Supplier Due</h3>
+<p>Total: <b id="supplierDueTotal" class="red big"></b></p>
 <input id="supName" placeholder="Supplier"><input id="supAmt" type="number" placeholder="Amount">
 <button onclick="addSupplierDue()" style="background:#dc2626">Add Due</button><div id="supplierList"></div></div>
-<div class="box" style="background:#fef2f2"><h3>Return</h3>
+<div class="box" style="background:#fef2f2;border:2px solid #dc2626"><h3>↩️ Return</h3>
 <input id="retName" placeholder="Product"><input id="retQty" type="number" placeholder="Quantity">
 <input id="retAmt" type="number" placeholder="Amount">
 <button onclick="addReturn()" style="background:#dc2626">Return</button><div id="retList"></div></div>
-<div class="box"><h3>Add Product</h3>
+<div class="box"><h3>➕ Add Product</h3>
 <input id="npName" placeholder="English Name"><input id="npBn" placeholder="বাংলা নাম">
 <input id="npSell" type="number" placeholder="Sell Price"><input id="npBuy" type="number" placeholder="Buy Price">
 <input id="npStock" type="number" placeholder="Stock"><input id="npBarcode" placeholder="Barcode">
 <label>Expiry</label><input id="npExp" type="date"><button onclick="addProd()">Add</button></div>
-<div class="box"><h3>Stock - Edit আছে</h3><input id="stockSearch" placeholder="Search" onkeyup="showStock()"><div id="stockList"></div></div>
+<div class="box"><h3>📦 Stock - প্রতিটা পণ্যে Edit আছে</h3>
+<input id="stockSearch" placeholder="Search" onkeyup="showStock()"><div id="stockList"></div></div>
 </div></div>
 
 <div id="vModal" class="modal"><div class="modalBox"><div id="vContent"></div>
@@ -175,14 +177,19 @@ body.seller .ownerOnly{display:none!important}
 <button onclick="printVoucher()" style="background:#2563eb">58mm Print</button>
 <button onclick="vModal.classList.remove('open')" style="background:#64748b">Close</button></div></div>
 
-<div id="editModal" class="modal"><div class="modalBox"><h3>✏️ Edit Product</h3>
+<div id="editModal" class="modal"><div class="modalBox">
+<h3>✏️ পণ্য Edit / Edit Product</h3>
 <input id="eName" placeholder="English Name"><input id="eBn" placeholder="বাংলা নাম">
-<input id="eCat" placeholder="Category"><input id="eBuy" type="number" placeholder="Buy Price">
-<input id="eSell" type="number" placeholder="Sell Price"><input id="eStock" type="number" placeholder="Stock">
-<input id="eBarcode" placeholder="Barcode"><label>Expiry</label><input id="eExp" type="date">
-<button onclick="saveEdit()">✅ Save</button>
-<button onclick="deleteProd()" style="background:#dc2626">Delete Product</button>
-<button onclick="editModal.classList.remove('open')" style="background:#64748b">Close</button></div></div>
+<input id="eCat" placeholder="Category">
+<input id="eBuy" type="number" placeholder="কেনা দাম / Buy Price">
+<input id="eSell" type="number" placeholder="বিক্রি দাম / Sell Price">
+<input id="eStock" type="number" placeholder="স্টক / Stock">
+<input id="eBarcode" placeholder="Barcode">
+<label>Expiry Date</label><input id="eExp" type="date">
+<button onclick="saveEdit()">✅ সেভ করো / Save</button>
+<button onclick="deleteProd()" style="background:#dc2626">🗑️ পণ্য ডিলিট / Delete Product</button>
+<button onclick="editModal.classList.remove('open')" style="background:#64748b">বন্ধ / Close</button>
+</div></div>
 
 <script>
 var DB="https://hafizul-mudi-app-default-rtdb.firebaseio.com",OWNER_WA="8801960137434";
@@ -200,16 +207,16 @@ function show(id){if(code&&(id==="p1"||id==="p2"))id="p3";["p1","p2","p3","p4","
 function tab(t){["Menu","Sales","Due","Report","Stock"].forEach(x=>document.getElementById("sec"+x).classList.toggle("hide",x!==t));window.scrollTo(0,0);refreshAll()}
 function goMenu(t){menuList.classList.remove("open");tab(t)}
 function saveU(){localStorage.setItem("mudi_users",JSON.stringify(users))}
-function aLogin(){if(code)return;if(!navigator.onLine)return am.innerText="Net Lagbe";ap.value==="hafizul123"?(show("p2"),renderLic()):am.innerText="Wrong Password"}
+function aLogin(){if(code)return;ap.value==="hafizul123"?(show("p2"),renderLic()):am.innerText="Wrong Password"}
 function goUser(){show("p3");check()}
 function pkg(t){return t==="trial"?"৭ দিন ট্রায়াল":t==="lifetime"?"আজীবন":t==="1year"?"১ বছর":"৬ মাস"}
 function expiryFor(t){return Date.now()+(t==="trial"?7:t==="lifetime"?36500:t==="1year"?365:182)*86400000}
 function expiryText(L){if(!L)return "";if(L.type==="lifetime")return "✅ আজীবন প্যাকেজ / Lifetime";var d=new Date(L.expiry),days=Math.ceil((L.expiry-Date.now())/86400000);return days<0?"⏰ মেয়াদ শেষ: "+MONTHS[d.getMonth()]+" "+d.getDate():"⚠️ আর "+days+" দিন আছে, শেষ হবে "+MONTHS[d.getMonth()]+" মাসের "+d.getDate()+" তারিখ "+d.getFullYear()}
 function waButton(L){var msg="আসসালামু আলাইকুম, আমার মেয়াদ শেষ। দোকান: "+(L?L.shop:"")+" লাইসেন্স: "+code;return '<button class="waBtn" onclick="window.open(\'https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg)+'\',\'_blank\')">📱 WhatsApp / 01960137434</button>'}
 async function mkLic(){if(!bShop.value||!bGmail.value)return alert("Name + Gmail");var cd="HF-"+Math.floor(1000+Math.random()*9000)+"-"+bShop.value.substring(0,3).toUpperCase();var link=location.origin+location.pathname+"?code="+cd;await api("licenses/"+cd,"PUT",{shop:bShop.value,gmail:bGmail.value.toLowerCase(),phone:bPhone.value,type:bType.value,blocked:false,expiry:expiryFor(bType.value),deviceId:"",pass:"",link:link});nb.innerHTML='<div class="box">✅ '+cd+'<div class="link">'+link+'</div><button onclick="navigator.clipboard.writeText(\''+link+'\')">Copy</button></div>';renderLic()}
-async function renderLic(){var all=await api("licenses")||{},h="",t=0,a=0,b=0;for(var k in all){t++;var L=all[k];L.blocked?b++:a++;h+='<div class="prod" style="display:block"><b>'+L.shop+'</b><br>'+L.gmail+'<br>'+k+' | '+pkg(L.type)+'<br><span class="red">'+expiryText(L)+'</span><div class="link">'+L.link+'</div><button class="sBtn" style="background:#2563eb" onclick="navigator.clipboard.writeText(\''+L.link+'\')">Copy</button><button class="sBtn" style="background:'+(L.blocked?'#059669':'#dc2626')+'" onclick="toggleBlock(\''+k+'\','+!L.blocked+')">'+(L.blocked?'Unblock':'Block')+'</button><button class="sBtn" style="background:#7c3aed" onclick="resetPass(\''+k+'\')">Reset Password</button><button class="sBtn" style="background:#f59e0b" onclick="release(\''+k+'\')">Release</button><button class="sBtn" style="background:#64748b" onclick="delLic(\''+k+'\')">Delete</button><br>Extend: <button class="sBtn" onclick="extendLic(\''+k+'\',7)">+৭ দিন</button><button class="sBtn" onclick="extendLic(\''+k+'\',30)">+১ মাস</button><button class="sBtn" onclick="extendLic(\''+k+'\',182)">+৬ মাস</button><button class="sBtn" onclick="extendLic(\''+k+'\',365)">+১ বছর</button><button class="sBtn" onclick="extendLic(\''+k+'\',36500)">আজীবন</button></div>'}licList.innerHTML=h;tot.innerText=t;act.innerText=a;blk.innerText=b;renderTrash()}
+async function renderLic(){var all=await api("licenses")||{},h="",t=0,a=0,b=0;for(var k in all){t++;var L=all[k];L.blocked?b++:a++;h+='<div class="prod" style="display:block"><b>'+L.shop+'</b><br>'+L.gmail+'<br>'+k+' | '+pkg(L.type)+'<br><span class="red">'+expiryText(L)+'</span><div class="link">'+L.link+'</div><button class="sBtn" style="background:#2563eb" onclick="navigator.clipboard.writeText(\''+L.link+'\')">Copy</button><button class="sBtn" style="background:'+(L.blocked?'#059669':'#dc2626')+'" onclick="toggleBlock(\''+k+'\','+!L.blocked+')">'+(L.blocked?'Unblock':'Block')+'</button><button class="sBtn" style="background:#7c3aed" onclick="resetPass(\''+k+'\')">Reset Password</button><button class="sBtn" style="background:#f59e0b" onclick="release(\''+k+'\')">Release</button><button class="sBtn" style="background:#64748b" onclick="delLic(\''+k+'\')">Delete</button><br><b>Extend:</b> <button class="sBtn" onclick="extendLic(\''+k+'\',7)">+৭ দিন</button><button class="sBtn" onclick="extendLic(\''+k+'\',30)">+১ মাস</button><button class="sBtn" onclick="extendLic(\''+k+'\',182)">+৬ মাস</button><button class="sBtn" onclick="extendLic(\''+k+'\',365)">+১ বছর</button><button class="sBtn" onclick="extendLic(\''+k+'\',36500)">আজীবন</button></div>'}licList.innerHTML=h;tot.innerText=t;act.innerText=a;blk.innerText=b;renderTrash()}
 async function extendLic(k,days){var L=await getLic(k),base=Math.max(Date.now(),L.expiry||Date.now()),ne=days>=36500?Date.now()+36500*86400000:base+days*86400000,nt=days>=36500?"lifetime":days>=365?"1year":days>=182?"6month":L.type;await api("licenses/"+k+"/expiry","PUT",ne);await api("licenses/"+k+"/type","PUT",nt);await api("licenses/"+k+"/blocked","PUT",false);alert(expiryText({type:nt,expiry:ne}));renderLic()}
-async function renderTrash(){var all=await api("deleted_licenses")||{},h="";for(var k in all)h+='<div class="prod"><div><b>'+all[k].shop+'</b><br>'+k+'</div><div><button class="sBtn" onclick="restoreLic(\''+k+'\')">Restore</button><br><button class="sBtn" style="background:#dc2626" onclick="permanentDel(\''+k+'\')">Permanent</button></div></div>';trashList.innerHTML=h||"Empty"}
+async function renderTrash(){var all=await api("deleted_licenses")||{},h="";for(var k in all){h+='<div class="prod"><div><b>'+all[k].shop+'</b><br>'+k+'</div><div><button class="sBtn" onclick="restoreLic(\''+k+'\')">Restore</button><br><button class="sBtn" style="background:#dc2626" onclick="permanentDel(\''+k+'\')">Permanent</button></div></div>'}trashList.innerHTML=h||"Empty"}
 async function resetPass(k){var np=prompt("New Password");if(!np||np.length<4)return;await api("licenses/"+k+"/pass","PUT",np);alert(np)}
 async function delLic(k){if(!confirm("Delete?"))return;await api("deleted_licenses/"+k,"PUT",await getLic(k));await api("licenses/"+k,"DELETE");renderLic()}
 async function restoreLic(k){await api("licenses/"+k,"PUT",await api("deleted_licenses/"+k));await api("deleted_licenses/"+k,"DELETE");renderLic()}
@@ -219,83 +226,96 @@ async function release(k){await api("licenses/"+k+"/deviceId","PUT","");renderLi
 async function updPrice(){await api("market_prices/"+encodeURIComponent(priceName.value),"PUT",+priceVal.value);alert("Updated")}
 async function getLic(c){return c?await api("licenses/"+c):null}
 function isExpired(L){return L&&L.type!=="lifetime"&&Date.now()>L.expiry}
-async function check(){if(!code)return cs.innerHTML='<span class="red">No Link</span>';if(!navigator.onLine){cs.innerHTML='<span class="red">📴 Net Nai, Prothome Net Lagbe</span>';return}var L=await getLic(code);if(!L||L.blocked){cs.innerHTML='<span class="red">App Blocked</span>';expiryBox.innerHTML=waButton(L);return}expiryBox.innerHTML='<div class="expiryWalk"><div>'+expiryText(L)+'</div></div>'+(isExpired(L)?waButton(L):"");if(isExpired(L))return cs.innerHTML='<span class="red">Expired</span>';if(L.deviceId&&L.deviceId!==DEV)return cs.innerHTML='<span class="red">Locked to Another Phone</span>';cs.innerHTML='<span class="green">'+L.shop+' ✅</span>';licInfo.innerText=code+" | "+pkg(L.type);gm.value=L.gmail;licKey.value=code}
-async function reg(){if(!navigator.onLine)return um.innerText="Prothome Net Lagbe";var L=await getLic(code);if(!L||L.blocked||isExpired(L))return um.innerText="License Problem";if(gm.value.toLowerCase()!==L.gmail)return um.innerText="Wrong Gmail";if(licKey.value!==code)return um.innerText="Wrong License";if(pw.value.length<4)return um.innerText="4 Digit";if(users[gm.value.toLowerCase()])return um.innerText="Account Exists";await api("licenses/"+code+"/deviceId","PUT",DEV);await api("licenses/"+code+"/pass","PUT",pw.value);cur=gm.value.toLowerCase();users[cur]={pass:pw.value,pin:"",code:code,shop:L.shop};saveU();localStorage.setItem("mudi_cur",cur);localStorage.setItem("license_cache_"+cur,JSON.stringify(L));show("p4")}
-async function log(){if(!navigator.onLine)return um.innerText="Prothome Net Lagbe / Internet Required";var g=gm.value.toLowerCase(),L=await getLic(licKey.value||code);if(!L||L.blocked||isExpired(L)){um.innerText="Expired / Blocked";expiryBox.innerHTML=waButton(L);return}if(g!==L.gmail)return um.innerText="Wrong Gmail";if(L.pass&&pw.value!==L.pass)return um.innerText="Wrong Password";if(L.deviceId&&L.deviceId!==DEV)return um.innerText="Locked";if(!users[g])users[g]={pass:pw.value,pin:"",code:licKey.value||code,shop:L.shop};saveU();cur=g;localStorage.setItem("mudi_cur",cur);localStorage.setItem("license_cache_"+cur,JSON.stringify(L));users[cur].pin?show("p5"):show("p4")}
-async function forgotPass(){if(!navigator.onLine)return um.innerText="Net Lagbe";var c=licKey.value||code,L=await getLic(c);if(!L||gm.value.toLowerCase()!==L.gmail)return um.innerText="Wrong Gmail";var np=prompt("New Password");if(!np||np.length<4)return;await api("licenses/"+c+"/pass","PUT",np);pw.value=np;alert("Done")}
+async function check(){if(!code)return cs.innerHTML='<span class="red">No Link</span>';var L=await getLic(code);if(!L||L.blocked){cs.innerHTML='<span class="red">App Blocked</span>';expiryBox.innerHTML=waButton(L);return}expiryBox.innerHTML='<div class="expiryWalk"><div>'+expiryText(L)+'</div></div>'+(isExpired(L)?waButton(L):"");if(isExpired(L))return cs.innerHTML='<span class="red">Expired</span>';if(L.deviceId&&L.deviceId!==DEV)return cs.innerHTML='<span class="red">Locked to Another Phone</span>';cs.innerHTML='<span class="green">'+L.shop+' ✅</span>';licInfo.innerText=code+" | "+pkg(L.type);gm.value=L.gmail;licKey.value=code}
+async function reg(){var L=await getLic(code);if(!L||L.blocked||isExpired(L))return um.innerText="License Problem";if(gm.value.toLowerCase()!==L.gmail)return um.innerText="Wrong Gmail";if(licKey.value!==code)return um.innerText="Wrong License";if(pw.value.length<4)return um.innerText="4 Digit";if(users[gm.value.toLowerCase()])return um.innerText="Account Exists";await api("licenses/"+code+"/deviceId","PUT",DEV);await api("licenses/"+code+"/pass","PUT",pw.value);cur=gm.value.toLowerCase();users[cur]={pass:pw.value,pin:"",code:code,shop:L.shop};saveU();localStorage.setItem("mudi_cur",cur);show("p4")}
+async function log(){var g=gm.value.toLowerCase(),L=await getLic(licKey.value||code);if(!L||L.blocked||isExpired(L)){um.innerText="Expired / Blocked";expiryBox.innerHTML=waButton(L);return}if(g!==L.gmail)return um.innerText="Wrong Gmail";if(L.pass&&pw.value!==L.pass)return um.innerText="Wrong Password";if(L.deviceId&&L.deviceId!==DEV)return um.innerText="Locked";if(!users[g])users[g]={pass:pw.value,pin:"",code:licKey.value||code,shop:L.shop};saveU();cur=g;localStorage.setItem("mudi_cur",cur);users[cur].pin?show("p5"):show("p4")}
+async function forgotPass(){var c=licKey.value||code,L=await getLic(c);if(!L||gm.value.toLowerCase()!==L.gmail)return um.innerText="Wrong Gmail / License";var np=prompt("New Password");if(!np||np.length<4)return;await api("licenses/"+c+"/pass","PUT",np);pw.value=np;alert("Done")}
 function sp(){if(n1.value.length<4||n1.value!==n2.value)return pm.innerText="Same Twice";users[cur].pin=n1.value;saveU();openApp()}
-function un(){if(ep.value!==users[cur].pin)return lm.innerText="Wrong";openApp()}
-function logout(){if(!confirm("Logout korle abar net lagbe. Logout korba?"))return;localStorage.removeItem("license_cache_"+cur);localStorage.removeItem("mudi_cur");cur="";document.body.classList.remove("seller");code?goUser():show("p1")}
+async function un(){if(ep.value!==users[cur].pin)return lm.innerText="Wrong";var L=await getLic(users[cur].code);if(!L||L.blocked||isExpired(L)){lockExpiry.innerHTML=waButton(L);return lm.innerText="Expired"}openApp()}
+function logout(){localStorage.removeItem("mudi_cur");cur="";document.body.classList.remove("seller");code?goUser():show("p1")}
 function toggleSeller(){if(document.body.classList.contains("seller")){if(prompt("Owner Password")!==users[cur].pin)return alert("Wrong");document.body.classList.remove("seller")}else document.body.classList.add("seller");refreshAll()}
 function getD(){var d=JSON.parse(localStorage.getItem("shop_"+cur)||"null");if(!d)d={products:JSON.parse(JSON.stringify(BASE))};["sales","dues","vouchers","purchases","expenses","returns","holds","supplierDues"].forEach(k=>d[k]=d[k]||[]);return d}
 function setD(d){localStorage.setItem("shop_"+cur,JSON.stringify(d));backup(d)}
-async function backup(d){
-  if(!cur)return;
-  if(!navigator.onLine){localStorage.setItem("pending_backup","1");if(netMsg)netMsg.innerHTML='<span class="red">📴 Net Nai - Offline Cholse, Hisab Save Ache</span>';return}
-  var today=new Date().toISOString().slice(0,10);
-  try{await api("backups/"+users[cur].code+"/"+today,"PUT",{time:new Date().toISOString(),data:[STRIPPED] Auto Backup: "+today;netMsg.innerHTML='<span class="green">🌐 Net Ache - Online</span>'}
-  catch(e){localStorage.setItem("pending_backup","1");netMsg.innerHTML='<span class="red">📴 Offline Cholse</span>'}
-}
-window.addEventListener("online",function(){if(cur){netMsg.innerHTML='<span class="green">🌐 Net Asche</span>';if(localStorage.getItem("pending_backup"))backup(getD())}});
-window.addEventListener("offline",function(){if(cur)netMsg.innerHTML='<span class="red">📴 Net Nai - Offline Cholse, Logout Na Korle Cholbe</span>'});
-async function openApp(){
-  var L=null;
-  if(navigator.onLine){L=await getLic(users[cur].code);if(L)localStorage.setItem("license_cache_"+cur,JSON.stringify(L))}
-  else{var saved=localStorage.getItem("license_cache_"+cur);if(saved)L=JSON.parse(saved)}
-  if(!L){alert("Prothome Net Lagbe");show("p3");return}
-  if(L.blocked||isExpired(L)){show("p3");check();return}
-  expiryWalkText.innerText=expiryText(L)+" • "+expiryText(L);
-  shopName.innerText=users[cur].shop;su.innerText=cur+" | "+users[cur].code;
-  show("p7");tab("Menu");
-  netMsg.innerHTML=navigator.onLine?'<span class="green">🌐 Net Ache - Online</span>':'<span class="red">📴 Net Nai - Offline Cholse, Logout Na Korle Cholbe</span>';
-  if(navigator.onLine)await autoPrice();
-  refreshAll();backup(getD());
-}
+async function backup(d){var today=new Date().toISOString().slice(0,10);try{await api("backups/"+users[cur].code+"/"+today,"PUT",{time:new Date().toISOString(),data:[STRIPPED] Auto Backup: "+today}catch(e){}}
+async function openApp(){var L=await getLic(users[cur].code);if(!L||L.blocked||isExpired(L)){show("p3");check();return}expiryWalkText.innerText=expiryText(L)+" • "+expiryText(L);shopName.innerText=users[cur].shop;su.innerText=cur+" | "+users[cur].code;show("p7");tab("Menu");await autoPrice();refreshAll();backup(getD())}
 function refreshAll(){if(!cur)return;showP();showD();upd();renderBill();showV();showReport();showPurchases();showStock();showHistory();showTop();showAlerts();showHolds();showReturns();showSupplier();showCashAndStock()}
-async function autoPrice(){try{var prices=await api("market_prices")||{},d=getD(),c=0;d.products.forEach(p=>{var v=prices[encodeURIComponent(p.name)]||prices[p.name];if(v&&v!=p.sell){p.sell=v;p.buy=Math.round(v*.85);c++}});if(c)localStorage.setItem("shop_"+cur,JSON.stringify(d))}catch(e){}}
+async function autoPrice(){var prices=await api("market_prices")||{},d=getD(),c=0;d.products.forEach(p=>{var v=prices[encodeURIComponent(p.name)]||prices[p.name];if(v&&v!=p.sell){p.sell=v;p.buy=Math.round(v*.85);c++}});if(c)localStorage.setItem("shop_"+cur,JSON.stringify(d))}
 function showAlerts(){var d=getD(),low=d.products.filter(p=>p.stock<=10),soon=d.products.filter(p=>p.expiry&&(new Date(p.expiry)-Date.now())<=7*86400000&&(new Date(p.expiry)-Date.now())>=-86400000);alertBox.innerHTML=(low.length?'<div class="box" style="background:#fee2e2"><b class="red">Low Stock: '+low.length+'</b></div>':"")+(soon.length?'<div class="box" style="background:#fef3c7"><b>Expiry: '+soon.length+'</b></div>':"")}
 function monthKey(d){return d.getFullYear()+"-"+d.getMonth()}
 function showReport(){var d=getD(),now=new Date(),last=new Date(now.getFullYear(),now.getMonth()-1,1);thisMonthName.innerText=MONTHS[now.getMonth()]+" "+now.getFullYear();function calc(k){var s=0,p=0,e=0;d.sales.forEach(x=>{if(monthKey(new Date(x.date))===k){s+=x.total;p+=x.profit}});d.expenses.forEach(x=>{if(monthKey(new Date(x.date))===k)e+=x.amount});return{s,p,e,net:p-e}}var c=calc(monthKey(now)),l=calc(monthKey(last));mSale.innerText=c.s+" ৳";mProfit.innerText=c.p+" ৳";mExpense.innerText=c.e+" ৳";mNet.innerText=c.net+" ৳";lastNet.innerText=l.net+" ৳";compare.innerText="Diff: "+(c.net-l.net)+" ৳";expList.innerHTML=d.expenses.filter(x=>monthKey(new Date(x.date))===monthKey(now)).map(x=>'<div class="prod"><div>'+x.name+'</div><b class="red">'+x.amount+'</b></div>').join("")}
 function addExpense(){if(!expName.value||!expAmt.value)return;var d=getD();d.expenses.push({name:expName.value,amount:+expAmt.value,date:new Date().toISOString()});setD(d);expName.value=expAmt.value="";showReport()}
 function showCashAndStock(){var d=getD(),today=new Date().toDateString(),cash=0,bk=0,ng=0,due=0;d.sales.forEach(x=>{if(new Date(x.date).toDateString()!==today)return;if(x.type==="bkash")bk+=x.total;else if(x.type==="nagad")ng+=x.total;else if(x.type==="due")due+=x.total;else cash+=x.total});cashSale.innerText=cash+" ৳";bkashSale.innerText=bk+" ৳";nagadSale.innerText=ng+" ৳";dueSale.innerText=due+" ৳";var bv=0,sv=0;d.products.forEach(p=>{bv+=p.buy*p.stock;sv+=p.sell*p.stock});stockBuyVal.innerText=bv+" ৳";stockSellVal.innerText=sv+" ৳";stockProfit.innerText=(sv-bv)+" ৳"}
-function cashClosing(){closingMsg.innerText=((+drawerCash.value||0)-(parseInt(cashSale.innerText)||0))+" ৳ Diff"}
+function cashClosing(){var diff=(+drawerCash.value||0)-(parseInt(cashSale.innerText)||0);closingMsg.innerText=diff===0?"Cash Thik":diff+" ৳ Diff"}
 function addPurchase(){if(!purName.value||!purQty.value||!purCost.value)return;var d=getD(),qty=+purQty.value,cost=+purCost.value,buy=Math.round(cost/qty),p=d.products.find(x=>x.name.toLowerCase()===purName.value.toLowerCase());if(p){p.stock+=qty;p.buy=buy;if(purSell.value)p.sell=+purSell.value;if(purExp.value)p.expiry=purExp.value}else d.products.unshift({name:purName.value,nameBn:purBn.value||purName.value,buy:buy,sell:+purSell.value||Math.round(buy*1.18),stock:qty,cat:"অন্যান্য / Other",expiry:purExp.value,barcode:""});d.purchases.unshift({name:purName.value,qty:qty,cost:cost,supplier:purSupplier.value||"Unknown",date:new Date().toISOString()});setD(d);refreshAll()}
-function showPurchases(){var d=getD(),today=new Date().toDateString(),list=d.purchases.filter(x=>new Date(x.date).toDateString()===today);todayPurchaseTotal.innerText=list.reduce((a,x)=>a+x.cost,0)+" ৳";purList.innerHTML=list.map(x=>'<div class="prod"><div>'+x.name+'</div><b>'+x.cost+'</b></div>').join("")}
+function showPurchases(){var d=getD(),today=new Date().toDateString(),list=d.purchases.filter(x=>new Date(x.date).toDateString()===today);todayPurchaseTotal.innerText=list.reduce((a,x)=>a+x.cost,0)+" ৳";purList.innerHTML=list.map(x=>'<div class="prod"><div>'+x.name+' x'+x.qty+'</div><b>'+x.cost+'</b></div>').join("")}
 function addSupplierDue(){if(!supName.value||!supAmt.value)return;var d=getD();d.supplierDues.unshift({name:supName.value,amount:+supAmt.value,paid:0,date:new Date().toLocaleString()});setD(d);showSupplier()}
 function showSupplier(){var d=getD();supplierDueTotal.innerText=d.supplierDues.reduce((a,x)=>a+x.amount-(x.paid||0),0)+" ৳";supplierList.innerHTML=d.supplierDues.map((x,i)=>'<div class="prod" style="display:block"><b>'+x.name+'</b><br>Baki: <b class="red">'+(x.amount-(x.paid||0))+'</b><button onclick="paySupplier('+i+')" style="background:#f59e0b">Partial</button><button onclick="fullPaySupplier('+i+')">Full</button></div>').join("")}
 function paySupplier(i){var d=getD(),x=d.supplierDues[i],amt=+prompt("Koto disi?");if(!amt)return;if(amt>=x.amount-(x.paid||0))return fullPaySupplier(i);x.paid=(x.paid||0)+amt;setD(d);showSupplier()}
 function fullPaySupplier(i){var d=getD();d.supplierDues.splice(i,1);setD(d);showSupplier()}
 function addReturn(){var d=getD(),p=d.products.find(x=>x.name.toLowerCase()===retName.value.toLowerCase());if(!p)return alert("Not Found");var qty=+retQty.value,amt=+retAmt.value;p.stock+=qty;d.sales.push({name:p.name,qty:-qty,total:-amt,profit:-(p.sell-p.buy)*qty,type:"cash",date:new Date().toISOString()});d.returns.unshift({name:p.name,qty:qty,amount:amt});setD(d);refreshAll()}
 function showReturns(){retList.innerHTML=getD().returns.slice(0,10).map(x=>'<div class="prod"><div>'+x.name+'</div><b class="red">'+x.amount+'</b></div>').join("")}
-function editProd(i){editIndex=i;var p=getD().products[i];eName.value=p.name;eBn.value=p.nameBn||"";eCat.value=p.cat||"";eBuy.value=p.buy;eSell.value=p.sell;eStock.value=p.stock;eBarcode.value=p.barcode||"";eExp.value=p.expiry||"";editModal.classList.add("open")}
-function saveEdit(){if(editIndex<0||!eName.value||!eSell.value)return alert("Name + Sell Price");var d=getD(),p=d.products[editIndex];p.name=eName.value;p.nameBn=eBn.value||eName.value;p.cat=eCat.value||"অন্যান্য / Other";p.buy=+eBuy.value||Math.round(eSell.value*.85);p.sell=+eSell.value;p.stock=+eStock.value||0;p.barcode=eBarcode.value;p.expiry=eExp.value;setD(d);editModal.classList.remove("open");refreshAll();alert("Edit Save Hoise")}
-function deleteProd(){if(editIndex<0||!confirm("Delete?"))return;var d=getD();d.products.splice(editIndex,1);setD(d);editModal.classList.remove("open");refreshAll()}
-function showStock(){var d=getD(),q=(stockSearch.value||"").toLowerCase();stockList.innerHTML=d.products.filter(p=>!q||(p.name+p.nameBn).toLowerCase().includes(q)).slice(0,50).map(p=>{var i=d.products.indexOf(p);return '<div class="prod '+(p.stock<=10?'low':'')+'"><div><b>'+p.name+' / '+p.nameBn+'</b><br>Stock: '+p.stock+'<br>Sell: '+p.sell+'</div><button class="sBtn" style="background:#2563eb" onclick="editProd('+i+')">✏️ Edit</button></div>'}).join("")}
-function showTop(){var map={};getD().sales.forEach(x=>{if(!x.name)return;map[x.name]=map[x.name]||{qty:0,profit:0};map[x.name].qty+=x.qty||0;map[x.name].profit+=x.profit||0});topList.innerHTML=Object.keys(map).map(k=>({name:k,...map[k]})).sort((a,b)=>b.profit-a.profit).slice(0,10).map((x,i)=>'<div class="prod"><div>'+(i+1)+'. '+x.name+'</div><b class="green">'+x.profit+'</b></div>').join("")}
-function showHistory(){var q=(histSearch.value||"").toLowerCase();histList.innerHTML=getD().vouchers.filter(v=>!q||v.cust.toLowerCase().includes(q)).slice(0,30).map(v=>'<div class="prod" style="display:block"><b>'+v.cust+'</b><br>'+v.no+' Total: '+v.total+'</div>').join("")}
-function showP(){var d=getD();prodCount.innerText=d.products.length;var cats=["সব / All"];d.products.forEach(p=>{if(!cats.includes(p.cat))cats.push(p.cat)});document.getElementById("cats").innerHTML=cats.map(c=>'<span class="cat '+(c===curCat?'on':'')+'" onclick="curCat=\''+c+'\';limit=30;showP()">'+c+'</span>').join("");var q=(sr.value||"").toLowerCase(),h="",shown=0;d.products.forEach((p,i)=>{if(curCat!=="সব / All"&&p.cat!==curCat)return;if(q&&!(p.name+" "+p.nameBn).toLowerCase().includes(q))return;if(shown++>=limit)return;h+='<div class="prod '+(p.stock<=10?'low':'')+'"><div><b>'+p.name+' / '+p.nameBn+'</b><br><small>Stock: '+p.stock+'</small><br><span class="ownerOnly">Buy: '+p.buy+' | Profit: '+(p.sell-p.buy)+'<br></span>Sell: <b class="green">'+p.sell+' ৳</b></div><div><input id="q'+i+'" type="number" value="1" style="width:60px"><br><button class="sBtn" onclick="addBill('+i+')">➕ Bill</button><br><button class="sBtn" style="background:#2563eb" onclick="editProd('+i+')">✏️ Edit</button></div></div>'});list.innerHTML=h||"Not Found"}
+function editProd(i){
+  editIndex=i;var p=getD().products[i];
+  eName.value=p.name;eBn.value=p.nameBn||"";eCat.value=p.cat||"";
+  eBuy.value=p.buy;eSell.value=p.sell;eStock.value=p.stock;
+  eBarcode.value=p.barcode||"";eExp.value=p.expiry||"";
+  editModal.classList.add("open");
+}
+function saveEdit(){
+  if(editIndex<0)return;
+  if(!eName.value||!eSell.value)return alert("Name + Sell Price Dao");
+  var d=getD(),p=d.products[editIndex];
+  p.name=eName.value;p.nameBn=eBn.value||eName.value;p.cat=eCat.value||"অন্যান্য / Other";
+  p.buy=+eBuy.value||Math.round(eSell.value*.85);p.sell=+eSell.value;p.stock=+eStock.value||0;
+  p.barcode=eBarcode.value;p.expiry=eExp.value;
+  setD(d);editModal.classList.remove("open");refreshAll();alert("✅ Edit Save Hoise");
+}
+function deleteProd(){
+  if(editIndex<0||!confirm("Product Delete Korba?"))return;
+  var d=getD();d.products.splice(editIndex,1);setD(d);
+  editModal.classList.remove("open");refreshAll();
+}
+function showStock(){var d=getD(),q=(stockSearch.value||"").toLowerCase();stockList.innerHTML=d.products.filter(p=>!q||(p.name+p.nameBn).toLowerCase().includes(q)).slice(0,50).map(p=>{var i=d.products.indexOf(p);return '<div class="prod '+(p.stock<=10?'low':'')+'"><div><b>'+p.name+' / '+p.nameBn+'</b><br>Stock: '+p.stock+'<br><span class="ownerOnly">Buy: '+p.buy+' | </span>Sell: '+p.sell+'<br>Expiry: '+(p.expiry||"None")+'</div><button class="sBtn" style="background:#2563eb" onclick="editProd('+i+')">✏️ Edit</button></div>'}).join("")}
+function showTop(){var map={};getD().sales.forEach(x=>{if(!x.name)return;map[x.name]=map[x.name]||{qty:0,profit:0,sale:0};map[x.name].qty+=x.qty||0;map[x.name].profit+=x.profit||0;map[x.name].sale+=x.total||0});topList.innerHTML=Object.keys(map).map(k=>({name:k,...map[k]})).sort((a,b)=>b.profit-a.profit).slice(0,10).map((x,i)=>'<div class="prod"><div>'+(i+1)+'. '+x.name+'</div><b class="green">'+x.profit+' ৳</b></div>').join("")}
+function showHistory(){var q=(histSearch.value||"").toLowerCase();histList.innerHTML=getD().vouchers.filter(v=>!q||v.cust.toLowerCase().includes(q)).slice(0,30).map(v=>'<div class="prod" style="display:block"><b>'+v.cust+'</b><br>'+v.no+'<br>Total: '+v.total+' ৳</div>').join("")}
+function showP(){
+  var d=getD();prodCount.innerText=d.products.length;
+  var cats=["সব / All"];d.products.forEach(p=>{if(!cats.includes(p.cat))cats.push(p.cat)});
+  document.getElementById("cats").innerHTML=cats.map(c=>'<span class="cat '+(c===curCat?'on':'')+'" onclick="curCat=\''+c+'\';limit=30;showP()">'+c+'</span>').join("");
+  var q=(sr.value||"").toLowerCase(),h="",shown=0;
+  d.products.forEach((p,i)=>{
+    if(curCat!=="সব / All"&&p.cat!==curCat)return;
+    if(q&&!(p.name+" "+p.nameBn).toLowerCase().includes(q))return;
+    if(shown++>=limit)return;
+    h+='<div class="prod '+(p.stock<=10?'low':'')+'"><div><b>'+p.name+' / '+p.nameBn+'</b><br><small>Stock: '+p.stock+' | '+p.cat+'</small><br><span class="ownerOnly">Buy: '+p.buy+' | Profit: '+(p.sell-p.buy)+'<br></span>Sell: <b class="green">'+p.sell+' ৳</b></div>'+
+    '<div><input id="q'+i+'" type="number" value="1" style="width:60px"><br>'+
+    '<button class="sBtn" onclick="addBill('+i+')">➕ Bill</button><br>'+
+    '<button class="sBtn" style="background:#2563eb" onclick="editProd('+i+')">✏️ Edit</button></div></div>';
+  });
+  list.innerHTML=h||"Not Found";
+}
 function addBill(i){var p=getD().products[i],q=+document.getElementById("q"+i).value||1,ex=bill.find(x=>x.name===p.name);if(ex){ex.qty+=q;ex.total=ex.sell*ex.qty;ex.profit=(ex.sell-ex.buy)*ex.qty}else bill.push({name:p.name,sell:p.sell,buy:p.buy,qty:q,total:p.sell*q,profit:(p.sell-p.buy)*q});renderBill()}
 async function scanBarcode(){var c=prompt("Barcode likho, camera chaile khali OK");if(c)return findBarcode(c);if(!("BarcodeDetector" in window))return alert("Camera scan nai");try{var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});scanVideo.srcObject=stream;scanVideo.style.display="block";await scanVideo.play();var detector=new BarcodeDetector(),timer=setInterval(async()=>{var codes=await detector.detect(scanVideo);if(codes.length){clearInterval(timer);stream.getTracks().forEach(t=>t.stop());scanVideo.style.display="none";findBarcode(codes[0].rawValue)}},500)}catch(e){alert("Camera nai")}}
-function findBarcode(c){var d=getD(),p=d.products.find(x=>x.barcode===c);if(!p){if(!confirm("Jog korba?"))return;var name=prompt("Name"),sell=+prompt("Sell Price");if(!name||!sell)return;d.products.unshift({name:name,nameBn:name,buy:Math.round(sell*.85),sell:sell,stock:100,cat:"অন্যান্য / Other",expiry:"",barcode:c});setD(d);p=d.products[0]}bill.push({name:p.name,sell:p.sell,buy:p.buy,qty:1,total:p.sell,profit:p.sell-p.buy});tab("Sales");renderBill()}
+function findBarcode(c){var d=getD(),p=d.products.find(x=>x.barcode===c);if(!p){if(!confirm("Product nai, jog korba?"))return;var name=prompt("Product Name"),sell=+prompt("Sell Price");if(!name||!sell)return;d.products.unshift({name:name,nameBn:name,buy:Math.round(sell*.85),sell:sell,stock:100,cat:"অন্যান্য / Other",expiry:"",barcode:c});setD(d);p=d.products[0]}var ex=bill.find(x=>x.name===p.name);if(ex){ex.qty++;ex.total=ex.sell*ex.qty}else bill.push({name:p.name,sell:p.sell,buy:p.buy,qty:1,total:p.sell,profit:p.sell-p.buy});tab("Sales");renderBill()}
 function billSubtotalAmt(){return bill.reduce((a,b)=>a+b.total,0)}
-function renderBill(){var sub=billSubtotalAmt(),disc=Math.min(+discount.value||0,sub);billItems.innerHTML=bill.map((b,i)=>'<div class="prod"><div>'+b.name+'<br>'+b.qty+' x '+b.sell+'</div><div><b>'+b.total+'</b> <button class="sBtn" style="background:#dc2626" onclick="bill.splice('+i+',1);renderBill()">✕</button></div></div>').join("")||"Bill Empty";billSubtotal.innerText=sub+" ৳";billTotal.innerText=(sub-disc)+" ৳"}
+function renderBill(){var sub=billSubtotalAmt(),disc=Math.min(+discount.value||0,sub);billItems.innerHTML=bill.map((b,i)=>'<div class="prod"><div><b>'+b.name+'</b><br>'+b.qty+' x '+b.sell+'</div><div><b>'+b.total+'</b> <button class="sBtn" style="background:#dc2626" onclick="bill.splice('+i+',1);renderBill()">✕</button></div></div>').join("")||"Bill Empty";billSubtotal.innerText=sub+" ৳";billTotal.innerText=(sub-disc)+" ৳"}
 function holdBill(){if(!bill.length)return;var d=getD();d.holds.unshift({cust:cust.value||"Hold",items:JSON.parse(JSON.stringify(bill)),discount:+discount.value||0,total:billSubtotalAmt()-(+discount.value||0),date:new Date().toLocaleString()});setD(d);bill=[];discount.value="";renderBill();showHolds()}
-function showHolds(){holdList.innerHTML=getD().holds.map((h,i)=>'<div class="prod"><div>'+h.cust+'</div><button class="sBtn" onclick="resumeHold('+i+')">Resume</button></div>').join("")}
+function showHolds(){holdList.innerHTML=getD().holds.map((h,i)=>'<div class="prod"><div>'+h.cust+'</div><div><b>'+h.total+'</b><br><button class="sBtn" onclick="resumeHold('+i+')">Resume</button></div></div>').join("")}
 function resumeHold(i){var d=getD(),h=d.holds[i];bill=h.items;cust.value=h.cust;discount.value=h.discount||"";d.holds.splice(i,1);setD(d);renderBill();showHolds()}
 function confirmSell(type){if(!bill.length)return alert("Bill Empty");if(type==="due"&&!cust.value)return alert("Customer Name");var sub=billSubtotalAmt(),disc=Math.min(+discount.value||0,sub),d=getD(),v={no:"HF-"+Date.now().toString().slice(-6),shop:users[cur].shop,cust:cust.value||"Cash Customer",items:JSON.parse(JSON.stringify(bill)),subtotal:sub,discount:disc,total:sub-disc,profit:bill.reduce((a,b)=>a+b.profit,0)-disc,type:type==="due"?"due":payMethod.value,date:new Date().toLocaleString(),submitted:false};d.vouchers.unshift(v);setD(d);bill=[];discount.value="";renderBill();showV();openVoucher(v)}
 function payName(t){return t==="due"?"বাকি / Due":t==="bkash"?"বিকাশ / Bkash":t==="nagad"?"নগদ একাউন্ট / Nagad":"নগদ / Cash"}
 function voucherHTML(v){return '<div style="text-align:center"><h2>🛒 '+v.shop+'</h2><p>'+v.no+'<br>'+v.date+'<br>'+v.cust+'<br>'+payName(v.type)+'</p></div>'+v.items.map(it=>'<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ccc;padding:6px 0"><div>'+it.name+'<br>'+it.qty+' x '+it.sell+'</div><b>'+it.total+'</b></div>').join("")+'<p style="text-align:right">Subtotal: '+(v.subtotal||v.total)+'<br>Discount: -'+(v.discount||0)+'</p><h3 style="text-align:right">Total: '+v.total+' ৳</h3>'}
 function openVoucher(v){lastV=v;vContent.innerHTML=voucherHTML(v);submitBtn.style.display=v.submitted?"none":"block";vModal.classList.add("open")}
 function submitVoucher(){var d=getD(),v=d.vouchers.find(x=>x.no===lastV.no);if(!v||v.submitted)return alert("Already Submitted");if(!confirm("Submit? "+v.total))return;var ratio=v.subtotal?v.total/v.subtotal:1;v.items.forEach(it=>{d.sales.push({name:it.name,qty:it.qty,total:Math.round(it.total*ratio),profit:Math.round(it.profit-(v.discount||0)*(it.total/v.subtotal)),type:v.type,date:new Date().toISOString()});var p=d.products.find(x=>x.name===it.name);if(p)p.stock=Math.max(0,p.stock-it.qty)});if(v.type==="due")d.dues.push({name:v.cust,amount:v.total,paid:0,items:v.items.map(x=>x.name+" x"+x.qty).join(", "),no:v.no,date:v.date});v.submitted=true;setD(d);refreshAll();openVoucher(v)}
-function shareVoucher(){window.open("https://wa.me/?text="+encodeURIComponent(lastV.shop+" Total: "+lastV.total),"_blank")}
+function shareVoucher(){window.open("https://wa.me/?text="+encodeURIComponent(lastV.shop+"\nTotal: "+lastV.total+" ৳"),"_blank")}
 function printVoucher(){var w=window.open("","_blank");w.document.write('<html><head><style>@page{size:58mm auto;margin:2mm}body{font-family:Arial;width:54mm;font-size:12px}</style></head><body>'+voucherHTML(lastV)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close()}
-function showV(){vlist.innerHTML=getD().vouchers.slice(0,20).map((v,i)=>'<div class="prod"><div>'+v.no+' - '+v.cust+'</div><button class="sBtn" onclick="openVoucher(getD().vouchers['+i+'])">Voucher</button></div>').join("")}
+function showV(){vlist.innerHTML=getD().vouchers.slice(0,20).map((v,i)=>'<div class="prod"><div>'+v.no+' - '+v.cust+'</div><div><b>'+v.total+'</b><br><button class="sBtn" onclick="openVoucher(getD().vouchers['+i+'])">Voucher</button></div></div>').join("")}
 function showD(){var q=(dueSearch.value||"").toLowerCase();dl.innerHTML=getD().dues.map((x,i)=>({x,i})).filter(o=>!q||o.x.name.toLowerCase().includes(q)).map(o=>{var x=o.x,i=o.i;return '<div class="prod" style="display:block"><b>'+x.name+'</b><br>'+x.items+'<br>Remaining: <b class="red big">'+(x.amount-(x.paid||0))+'</b><button onclick="partialPaid('+i+')" style="background:#f59e0b">Partial</button><button onclick="paid('+i+')">Full Paid</button><button onclick="dueMessage('+i+')" style="background:#25D366">Message</button></div>'}).join("")}
 function partialPaid(i){var d=getD(),x=d.dues[i],amt=+prompt("Koto disi?");if(!amt)return;if(amt>=x.amount-(x.paid||0))return paid(i);x.paid=(x.paid||0)+amt;setD(d);refreshAll()}
 function paid(i){var d=getD();d.dues.splice(i,1);setD(d);refreshAll()}
 function dueMessage(i){var x=getD().dues[i];window.open("https://wa.me/?text="+encodeURIComponent("Remaining Due: "+(x.amount-(x.paid||0))+" ৳"),"_blank")}
 function addProd(){if(!npName.value||!npSell.value)return;var d=getD();d.products.unshift({name:npName.value,nameBn:npBn.value||npName.value,buy:+npBuy.value||Math.round(npSell.value*.85),sell:+npSell.value,stock:+npStock.value||500,cat:"অন্যান্য / Other",expiry:npExp.value,barcode:npBarcode.value});setD(d);refreshAll()}
 function upd(){var d=getD(),today=new Date().toDateString(),s=0,p=0;d.sales.forEach(x=>{if(new Date(x.date).toDateString()===today){s+=x.total;p+=x.profit}});var due=d.dues.reduce((a,x)=>a+x.amount-(x.paid||0),0);tsToday.innerText=s+" ৳";tpToday.innerText=p+" ৳";td.innerText=due+" ৳";rSale.innerText=s+" ৳";rProfit.innerText=p+" ৳";rDue.innerText=due+" ৳"}
-if(code){floatPass.style.display="none";ownerBtn.style.display="none";if(cur&&users[cur]&&users[cur].pin)openApp();else goUser()}
+if(code){floatPass.style.display="none";ownerBtn.style.display="none";goUser()}
 else{show("p1");if(cur&&users[cur]&&users[cur].pin)openApp()}
 </script></body></html>
